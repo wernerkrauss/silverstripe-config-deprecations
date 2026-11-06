@@ -1,0 +1,28 @@
+guidelines:
+  repository: https://github.com/wernerkrauss/netwerkstatt-ai-guidelines
+  version: v0.1.0
+
+platform:
+  cms: silverstripe
+  version: "6"
+  php: "8.4"
+
+environment:
+  ddev: true
+  shell: bash
+
+frontend:
+  bundler: vite
+  theme_path: themes/example
+
+quality:
+  commands:
+    tests: ddev phpunit
+    lint: ddev lint
+    static_analysis: ddev stan
+    rector: ddev rector
+    ci: ddev ci
+
+project:
+  adr_path: docs/adr
+  go_live_checklist: docs/go-live-checklist.md

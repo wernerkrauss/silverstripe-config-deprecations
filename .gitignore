@@ -1,0 +1,10 @@
+/vendor/
+composer.lock
+.phpunit.cache/
+.phpcs.cache
+/.dev/
+/.ddev/
+/.idea/
+.phpunit.result.cache
+/public/
+/behat.yml

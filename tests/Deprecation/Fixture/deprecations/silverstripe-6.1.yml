@@ -1,0 +1,11 @@
+SilverStripe\Control\Session:
+  session_store_path:
+    deprecated_in: 6.1.0
+    removed_in: null
+    message: 'Use `session.save_path` in ini configuration instead.'
+    changelog: 'https://docs.silverstripe.org/en/6/changelogs/6.1.0/#api-changes'
+  sessionCacheLimiter:
+    deprecated_in: 6.1.0
+    removed_in: null
+    message: 'Will be removed without equivalent functionality to replace it in a future major release.'
+    changelog: 'https://docs.silverstripe.org/en/6/changelogs/6.1.0/#api-changes'

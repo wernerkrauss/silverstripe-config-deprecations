@@ -1,0 +1,4 @@
+Read `.ai/project-profile.yml` in the project root, then read `adapters/AGENTS.md` and apply the matching
+shared skills.
+Apply project-specific safety rules first. Use `project-governance`, the correct Silverstripe version skill, and the
+frontend or module skill when relevant. Load the Go-Live skill for release or deployment work.

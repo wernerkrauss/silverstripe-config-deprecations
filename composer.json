@@ -1,0 +1,57 @@
+{
+  "name": "wernerkrauss/silverstripe-config-deprecations",
+  "description": "Provides `sake config:deprecated`: audits the merged project configuration (incl. YAML config files) for deprecated or removed configuration properties. Deprecation data is shipped centrally by wernerkrauss/silverstripe-rector.",
+  "type": "silverstripe-vendormodule",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Werner Krauß",
+      "email": "werner.krauss@netwerkstatt.at"
+    }
+  ],
+  "require": {
+    "php": "^8.3",
+    "silverstripe/framework": "^6.0",
+    "symfony/yaml": "^7.0"
+  },
+  "require-dev": {
+    "silverstripe/recipe-testing": "^4",
+    "phpunit/phpunit": "^11.3",
+    "squizlabs/php_codesniffer": "^3.7"
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true,
+      "silverstripe/recipe-plugin": true,
+      "silverstripe/vendor-plugin": true
+    }
+  },
+  "extra": {
+    "installer-name": "silverstripe-config-deprecations",
+    "project-files-installed": [
+      "behat.yml",
+      "phpunit.xml.dist"
+    ]
+  },
+  "suggest": {
+    "wernerkrauss/silverstripe-rector": "Ships the curated deprecation data in resources/deprecations/ used by config:deprecated (install with `composer require --dev`)"
+  },
+  "autoload": {
+    "psr-4": {
+      "Netwerkstatt\\ConfigDeprecations\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Netwerkstatt\\ConfigDeprecations\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/phpunit",
+    "lint": "@php vendor/bin/phpcs",
+    "fix": "@php vendor/bin/phpcbf",
+    "ci": "composer test && composer lint"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}

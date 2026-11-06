@@ -1,0 +1,58 @@
+sources:
+  - name: silverstripe-documentation
+    url: https://docs.silverstripe.org/
+    role: Official Silverstripe CMS documentation and version-specific upgrade guidance.
+    reviewed_at: 2026-08-17
+
+  - name: silverstripe-standards
+    url: https://github.com/silverstripe/silverstripe-standards
+    ref: "1"
+    role: Coding and PHPStan standards for Silverstripe modules.
+    reviewed_at: 2026-08-17
+
+  - name: silverstripe-rector
+    url: https://github.com/wernerkrauss/silverstripe-rector
+    ref: main
+    role: Silverstripe upgrade Rector rules, including SS6 rules.
+    reviewed_at: 2026-08-17
+
+  - name: easy-coding-standards
+    url: https://github.com/sunnysideup/silverstripe-easy-coding-standards
+    ref: master
+    role: Optional practical workflow and command ideas; not normative.
+    reviewed_at: 2026-08-17
+
+  - name: jsirish-silverstripe-skills
+    url: https://github.com/jsirish/silverstripe-skills
+    ref: main
+    role: Reviewed source for major-version upgrade phases, dependency migration, data migration evidence gates,
+      code-quality checks, and legacy visual baselines; adapted selectively and not normative.
+    reviewed_at: 2026-08-17
+
+  - name: muskie9-agents
+    url: https://github.com/muskie9/agents
+    ref: main
+    role: Reviewed overlapping Silverstripe migration, DDEV, data-migration, and verification workflows; adapted
+      selectively and not normative.
+    reviewed_at: 2026-08-17
+
+  - name: s2hub-silverstripe-i18n-articles
+    url: https://github.com/s2hub/docs/tree/main/articles/werner_krauss_i18n
+    ref: main
+    role: Practical source material for Silverstripe static and dynamic translation, locales, Fluent, field labels,
+    and locale-aware caching; adapted into the silverstripe-i18n skill.
+    reviewed_at: 2026-10-19
+
+  - name: pstaender-ssshell
+    url: https://github.com/pstaender/ssshell
+    ref: main
+    role: Reviewed the README for Silverstripe-aware Psy Shell exploration, readable ORM output, sake/flush commands,
+      and static method inspection; adapted into the shared Silverstripe and quality workflows.
+    reviewed_at: 2026-10-19
+
+  - name: silverstripe-security-permissions
+    url: https://docs.silverstripe.org/en/6/developer_guides/security/permissions/#permissionprovider
+    ref: "6"
+    role: Permission management and PermissionProvider guidance for stable permission codes, server-side checks,
+      and role-based verification.
+    reviewed_at: 2026-10-19

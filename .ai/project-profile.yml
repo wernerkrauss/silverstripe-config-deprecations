@@ -1,0 +1,21 @@
+guidelines:
+  repository: https://github.com/wernerkrauss/netwerkstatt-ai-guidelines
+  version: v0.1.1
+
+platform:
+  cms: silverstripe
+  version: "6"
+  php: "8.3"
+
+environment:
+  ddev: true
+  shell: bash
+
+quality:
+  commands:
+    tests: ddev phpunit
+    lint: ddev lint
+    ci: ddev ci
+
+project:
+  adr_path: docs/adr

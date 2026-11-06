@@ -1,0 +1,4 @@
+Read `.ai/project-profile.yml` in the project root, then read `adapters/AGENTS.md` and load the matching
+shared skills.
+Project-specific rules take precedence. Use English for code and shared technical documentation. Load the
+Go-Live checklist for release, deployment, staging approval, or production launch tasks.
