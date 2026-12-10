@@ -48,7 +48,7 @@ final class ConfigDeprecationAuditor
     {
         $data = $this->normalizeData($this->dataLoader->load());
         $all = Config::inst()->getAll();
-        /** @var array<string, array<string, array{version: string, message: string}>> $deprecatedIndex */
+        /** @var array<string, array<string, array{version?: string, message?: string}>> $deprecatedIndex */
         $deprecatedIndex = Config::inst()->get('__deprecated', 'config') ?: [];
 
         $findings = [];

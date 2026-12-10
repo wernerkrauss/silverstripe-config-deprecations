@@ -26,6 +26,7 @@ class ConfigDeprecated extends DevCommand
         . ' project config (incl. YAML files), with file attribution. Deprecation data is provided by'
         . ' wernerkrauss/silverstripe-rector.';
 
+    /** @config */
     private static array $permissions_for_browser_execution = [
         'CAN_DEV_CONFIG',
     ];

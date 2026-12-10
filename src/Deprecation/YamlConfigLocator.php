@@ -26,7 +26,7 @@ final class YamlConfigLocator
     {
         foreach ($this->getConfigFiles() as $file) {
             foreach ($this->parseFile($file) as $classKey => $props) {
-                if (is_array($props) && array_key_exists($property, $props) && strcasecmp($classKey, $class) === 0) {
+                if (array_key_exists($property, $props) && strcasecmp($classKey, $class) === 0) {
                     $relative = $this->relativePath($file);
                     return $relative ?? $file;
                 }
