@@ -17,7 +17,10 @@ change is explicitly in scope, and isolate compatibility work so it can be remov
 
 Use the project's Rector configuration for safe, reviewed transformations, but do not assume that a newer Rector rule
 set can fully modernise SS4 code. Run Composer validation, linting, static analysis, tests, Silverstripe build, and CMS
-smoke tests before and after compatibility changes.
+smoke tests before and after compatibility changes. If the project still uses a legacy Rector config (`rector.yaml`
+or level-based `rector.php`), propose migrating it to the modern `RectorConfig::configure()` format with
+Composer-based sets (`withPhpSets()`), keeping the Silverstripe level set at `UP_TO_SS_4_x`; see
+`references/rector.md`.
 
 For an upgrade from SS4, load the relevant upgrade skill as well. Plan the migration through supported intermediate
 versions where required, record module and PHP constraints, and validate configuration, templates, localisation,

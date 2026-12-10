@@ -25,7 +25,9 @@ Treat the upgrade as a migration project with explicit evidence gates:
 4. Keep the legacy application available as a reference where practical. Compare representative URLs, CMS journeys,
    templates, assets, localisation, and permissions against the upgraded application.
 5. Separate dependency, configuration, code, and data migration. Run Rector early and repeatedly, always review its
-   diff, and use raw SQL or dedicated migration tasks when old ORM models no longer represent legacy tables.
+   diff, and use raw SQL or dedicated migration tasks when old ORM models no longer represent legacy tables. Point the
+   Rector Silverstripe level set at the **target** CMS version and verify it matches the upgraded `composer.json`;
+   see `references/rector.md`.
 6. Make data migrations idempotent where possible. Keep `dev/build` separate from migration tasks, record task output,
    and verify source/target row counts, including draft, live, and version tables where applicable.
 7. Validate Composer, database/configuration build, linting, static analysis, Rector dry-run, tests, frontend

@@ -1,6 +1,6 @@
 guidelines:
   repository: https://github.com/wernerkrauss/netwerkstatt-ai-guidelines
-  version: v0.1.1
+  version: v0.2.0
 
 platform:
   cms: silverstripe

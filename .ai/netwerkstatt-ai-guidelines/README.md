@@ -26,6 +26,11 @@ these shared skills.
    shared adapter from `.ai/netwerkstatt-ai-guidelines/adapters/AGENTS.md`, and the rules in `.ai/rules/`.
 5. Load `project-governance` for every task, then select the CMS-version and task-specific skills listed by the
    adapter. Load the referenced checklist or project documentation when a skill requires it.
+6. In every Silverstripe project that uses DDEV with the `ddev-silverstripe-tools` add-on, keep `rector/swiss-knife`
+   and `pstaender/ssshell` as `require-dev` dependencies (`ddev composer require --dev rector/swiss-knife
+   pstaender/ssshell`). `ddev check-outdated-dependencies` (and `ddev ci`) need `vendor/bin/swiss-knife`; `ddev
+   tinker` needs `pstaender/ssshell`. If one of these commands does not work because the binary is missing, install
+   the matching package with `ddev composer require --dev <package>`.
 
 Project-specific instructions are additive: they may narrow or extend this guidance, but must not weaken project
 safety, authorization, or release controls.
@@ -37,10 +42,10 @@ project's history:
 
 ```bash
 git subtree add --prefix=.ai/netwerkstatt-ai-guidelines \
-  https://github.com/wernerkrauss/netwerkstatt-ai-guidelines.git v0.1.1 --squash
+  https://github.com/wernerkrauss/netwerkstatt-ai-guidelines.git v0.2.0 --squash
 
 git subtree pull --prefix=.ai/netwerkstatt-ai-guidelines \
-  https://github.com/wernerkrauss/netwerkstatt-ai-guidelines.git v0.1.2 --squash
+  https://github.com/wernerkrauss/netwerkstatt-ai-guidelines.git v0.2.0 --squash
 ```
 
 Keep `.ai/project-profile.yml`, `.ai/rules/`, and the project-owned `AGENTS.md` outside the subtree. Review the

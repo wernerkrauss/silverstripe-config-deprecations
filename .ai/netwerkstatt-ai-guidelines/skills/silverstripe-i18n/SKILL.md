@@ -134,6 +134,21 @@ Use Fluent's locale switcher for frontend links and verify the fallback target w
 must read or write another locale, use `FluentState` and scope the locale change to a closure; never leak a temporary
 locale into the rest of the request or a queued task.
 
+Versioned DataObjects that are also translated must use
+`TractorCow\Fluent\Extension\FluentVersionedExtension`, not the plain `FluentExtension`: only the versioned variant
+creates and publishes the `<Table>_Localised_Versions` and `<Table>_Localised_Live` tables, so localised records
+follow the draft/live workflow. Fluent 8 applies the versioned extension to `SiteTree` automatically; for custom
+models, use it as soon as the model gets `Versioned`.
+
+### Fixtures and dev data with Fluent
+
+YAML fixtures (PHPUnit fixtures as well as `silverstripe/populate` dev fixtures) must populate the
+`<Table>_Localised` tables for every non-default locale — `RecordID` referencing the base record, `Locale`, and the
+translated fields. The default locale is covered by the base table and needs no `Localised` row. With the versioned
+extension, also publish the fixture records in each locale so the `_Stage`/`_Live` localised rows exist; otherwise
+translated records are invisible on the frontend. Define the `Locale` records themselves via `default_records` in YAML
+config so every fresh database build (e.g. in a new worktree) has them.
+
 ### CLI Tasks and locale state
 
 Treat locale as explicit input in every CLI task that reads, writes, republishes, or otherwise processes Fluent content.

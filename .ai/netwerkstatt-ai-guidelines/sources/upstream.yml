@@ -16,6 +16,12 @@ sources:
     role: Silverstripe upgrade Rector rules, including SS6 rules.
     reviewed_at: 2026-08-17
 
+  - name: rector-documentation
+    url: https://getrector.com/documentation
+    role: Rector configuration API (RectorConfig::configure(), withPhpSets(), withPreparedSets(), set lists) and
+      Composer-based PHP version targeting.
+    reviewed_at: 2026-12-02
+
   - name: easy-coding-standards
     url: https://github.com/sunnysideup/silverstripe-easy-coding-standards
     ref: master
@@ -40,7 +46,7 @@ sources:
     url: https://github.com/s2hub/docs/tree/main/articles/werner_krauss_i18n
     ref: main
     role: Practical source material for Silverstripe static and dynamic translation, locales, Fluent, field labels,
-    and locale-aware caching; adapted into the silverstripe-i18n skill.
+      and locale-aware caching; adapted into the silverstripe-i18n skill.
     reviewed_at: 2026-10-19
 
   - name: pstaender-ssshell
@@ -56,3 +62,10 @@ sources:
     role: Permission management and PermissionProvider guidance for stable permission codes, server-side checks,
       and role-based verification.
     reviewed_at: 2026-10-19
+
+  - name: s2hub-populate-default-records
+    url: https://www.s2-hub.com/articles/tips-and-tricks-for-populating-default-records-with-silverstripe-cms
+    ref: main
+    role: Practical source for default_records, silverstripe/populate dev fixtures, and Fluent Localised-table
+      fixtures; adapted into the silverstripe-common fixture guidance.
+    reviewed_at: 2026-12-03

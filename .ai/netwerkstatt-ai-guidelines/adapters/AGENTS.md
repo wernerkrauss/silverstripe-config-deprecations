@@ -15,7 +15,15 @@ Rules version. Select the matching shared skills:
 4. `silverstripe-module` when extracting or designing reusable module functionality.
 5. `silverstripe-version-upgrade` for major upgrades, plus the relevant version-specific upgrade skill such as
    `silverstripe-upgrade-5-to-6`. For SS4 upgrades, plan the supported SS4-to-SS5 step before continuing to SS6.
-6. `go-live` for release, deployment, staging approval, or production launch work.
+6. `go-live` for release, deployment, staging approval, or production launch work. Load `deployment` when setting
+   up, adapting, or reviewing the GitHub Actions + Deployer pipeline itself (workflows, `deploy.php`, GitHub
+   Environment variables and secrets).
+7. `renovate` when configuring Renovate Bot for a project or triaging, merging, and documenting
+   dependency-update PRs (yarn pinning for Vite themes, theme exclusion for legacy projects, per-project
+   merge log in the changelog or Netwerkstatt Docs via MCP). See `references/renovate-bot.md`.
+8. `agent-task-prompt` when handing a development task to an external coding agent such as JetBrains Air,
+   Codex, or Claude Code, so the generated prompt covers the worktree check and setup, the shared guidelines
+   symlink, project context, and clarifying questions.
 
 Use project-specific rules and safety constraints before shared recommendations. Keep code and shared technical
 documentation in English unless the project explicitly states otherwise.

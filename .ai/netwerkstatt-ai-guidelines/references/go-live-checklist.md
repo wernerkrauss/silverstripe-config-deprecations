@@ -16,12 +16,15 @@
 - [ ] `SS_ENVIRONMENT_TYPE` is set to `live` in production and development tools are unavailable there.
 - [ ] `SS_BASE_URL` is configured only where project CLI tasks require an absolute URL, and those tasks have been
   tested with the production URL.
+- [ ] For Silverstripe 6, `SS_ALLOWED_HOSTS` lists the allowed hostnames to prevent hostname-forgery notices from
+  flooding error monitoring such as GlitchTip (see the [Silverstripe security guidance](https://docs.silverstripe.org/en/6/developer_guides/security/secure_coding/#request-hostname-forgery)).
 - [ ] Required cron jobs and their users, schedules, logging, and failure notifications are configured.
 - [ ] Automated database, asset, and file backups are running and a restore has been verified.
 
 ## Deployment automation
 
 - [ ] Deployer is configured for the intended environments, hosts, paths, shared files, and release retention.
+- [ ] For Silverstripe 6 deployments that run `db:build`, Deployer is newer than v8.
 - [ ] The Git hook or webhook that starts deployment on pushes to `main` is configured and its delivery is logged.
 - [ ] The `main` branch is protected against accidental or unauthorized production deployments.
 - [ ] Deployment credentials and webhook secrets are stored securely and have the minimum required permissions.

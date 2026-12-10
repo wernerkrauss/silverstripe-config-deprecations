@@ -10,10 +10,23 @@ description: >-
 Use Silverstripe APIs and conventions before custom mechanisms. Prefer focused services and extensions over hidden
 controller or model side effects.
 
+## Public assets and vendor-expose
+
+- Reference public assets through `Requirements` using the same path that is listed in composer.json
+  `extra.expose` (project paths relative to the project root, module paths relative to the module root).
+- `silverstripe/vendor-plugin` exposes those paths into the web root's `_resources` directory (`public/_resources`
+  in SS6) automatically after every `composer install`/`composer update`.
+- Run `composer vendor-expose` explicitly whenever `extra.expose` or `extra.resources-dir` changes — for example
+  when a new built JS/CSS asset folder (such as `themes/<theme>/dist`) or a new module `client` directory is
+  added — otherwise the new path does not resolve until the next composer run.
+- Never commit the generated `public/_resources` directory to source control.
+
 ## Exploratory checks with ssshell
 
 When a project provides `pstaender/ssshell`, use its Silverstripe-aware Psy Shell through the project's configured
 DDEV wrapper (usually `ddev tinker`) for quick, read-only exploration before writing ad-hoc diagnostic or test code.
+In DDEV projects, keep `pstaender/ssshell` as a `require-dev` dependency so `ddev tinker` works out of the box (see
+`silverstripe-quality` for the required dev tools).
 This is useful for confirming that a class can be resolved, a method exists, a query returns the expected shape, a
 relation is populated, or a value changes with a particular input. `ssshell` provides convenient Silverstripe
 namespaces and readable output for `DataObject`, `DataList`, `ArrayList`, and query objects. It also supports
@@ -29,6 +42,25 @@ ddev tinker
 > SilverStripe\\CMS\\Model\\SiteTree::get()->count();
 > static SilverStripe\\Control\\Director test
 ```
+
+Use the same REPL to explore how a `DataObject` behaves and which methods it actually offers, including methods
+contributed by extensions (resolved through `__call`):
+
+```text
+> $obj = \App\Model\MyObject::get()->first();
+> $obj->toMap();                                  // field values as an array
+> $obj->hasField('MyField');                       // db/has_one field exists
+> $obj->dbObject('MyField');                       // typed DBField instance
+> $obj->hasMethod('someExtensionMethod');          // includes extension-provided methods
+> $obj->hasExtension(\App\Extension\MyExtension::class);
+> $obj->someExtensionMethod();                     // call it directly
+> get_class_methods($obj);                         // native methods only
+> $obj->getCMSFields()->dataFields();              // CMS form behaviour
+```
+
+Combine these with small queries to check behaviour with a particular input, e.g.
+`\App\Model\MyObject::get()->filter('Status', 'active')->count()` or a relation such as
+`$obj->RelatedItems()->count()`.
 
 Use a development database and avoid expressions that call `write()`, `delete()`, publish, flush configuration, or
 run tasks unless the task explicitly requires that state change and the consequences are understood. A REPL result
@@ -132,5 +164,59 @@ CMS fields and query plans when these declarations are introduced.
 - Test CMS workflows, permissions, draft/published behaviour, and all active locales when customising editor-facing
   functionality.
 - Validate changes with the project's tests, linting, static analysis, and database-build workflow.
+
+## Testing with SapphireTest
+
+Follow Silverstripe's testing standards (`SapphireTest` / `FunctionalTest` from `silverstripe/framework`) and the
+project's declared test command (for Silverstripe projects, `ddev phpunit`):
+
+- Access the database through the ORM whenever possible: use `DataObject::get()`, `filter()`, relations, and model
+  methods in tests instead of raw SQL. This keeps tests portable across database engines and verifies the same code
+  path the application uses. Use SQL only when a test explicitly targets database-level behaviour that the ORM cannot
+  express.
+- Define test fixtures as YAML so the test database is populated with the right records automatically. Reference them
+  from the test class (e.g. `protected static $fixture_file = 'MyTest.yml';` or a shared fixture in the module's
+  `tests/` directory) and keep fixtures minimal, stable, and named by their purpose. Validate fixture YAML syntax and
+  duplicate keys like any other YAML change.
+- Keep tests focused: one behaviour per test where practical, explicit assertions over `assertTrue(true)`, and
+  coverage for permissions, draft/live stages, and all active locales where the behaviour is locale- or stage-aware.
+- Do not rely on the development database or Default Records in tests; PHPUnit fixtures and dev fixtures are separate
+  mechanisms (see below).
+
+## Development database fixtures
+
+For manual testing and design work, provide optional sample content that can populate an empty local DDEV database so
+developers can inspect and change the site in a browser. This is separate from PHPUnit fixtures and may be
+triggerable through Silverstripe's Default Records mechanism when the local database is first built. Consider
+`silverstripe/populate` as a `require-dev` dependency and use the API supported by the installed Silverstripe version.
+
+- In a new worktree or for a new feature, build a fresh local database (`ddev db:build`) and populate it with dev
+  fixtures/mock data instead of importing live data. Live data is not needed to develop and test a feature, and a
+  small deterministic dataset makes behaviour easier to reproduce.
+- Put baseline records that every environment needs (for example the Fluent `Locale` records) into
+  `default_records` in YAML config (for `TractorCow\Fluent\Model\Locale` use `After: '#fluentconfig'`), so they
+  are recreated on every `dev/build`.
+- Put larger sample content (page structure, team members, case studies, …) into `silverstripe/populate` fixture
+  files configured via `Populate: include_yaml_fixtures:`. Reference other fixtures with `=>ClassName.key`
+  (e.g. `ParentID: =>Page.home`). Keep `silverstripe/populate` in `require-dev` only: it runs in dev mode by default
+  and must not be reachable on a live site — remove it from the production dependencies before go-live.
+- With Fluent, dev fixtures must also fill the `<Table>_Localised` tables for every non-default locale (`RecordID`
+  pointing at the base record via `=>Class.key`, plus `Locale` and the translated fields); the default locale needs
+  no `Localised` row. With `FluentVersionedExtension`, publish the records per locale so the
+  `<Table>_Localised_Stage`/`_Live` rows exist, otherwise translated pages are not visible on the frontend.
+- When adding a feature, ship YAML fixtures for its PHPUnit tests (see above) and, where manual testing needs
+  representative content, matching dev fixtures. Keep the two fixture sets separate: PHPUnit fixtures populate the
+  throwaway test database, dev fixtures the local development database.
+- Reference: s2-hub article "Tips and tricks for populating default records with Silverstripe CMS"
+  (https://www.s2-hub.com/articles/tips-and-tricks-for-populating-default-records-with-silverstripe-cms).
+Default Records that create development sample content must run only in a local development environment. Guard their
+execution accordingly and explicitly exclude their invocation from every production deployment and production
+database-build workflow. Keep the sample data clearly development-only, representative, and repeatable. Document how
+to rebuild the local database and populate the sample content.
+
+A Kitchen Sink page is an optional piece of this local sample content, useful when a project has enough reusable
+components, content patterns, or responsive states to benefit from a stable visual review page. It need not be added
+to every project. When used, include realistic content lengths and accessible examples, and keep it out of production
+content unless it serves a real editorial purpose.
 
 Load the version-specific skill before relying on version-specific APIs or dependency constraints.

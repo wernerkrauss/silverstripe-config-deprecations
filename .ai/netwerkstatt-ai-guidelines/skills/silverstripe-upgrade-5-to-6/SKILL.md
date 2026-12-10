@@ -24,7 +24,10 @@ Run Rector as a reviewed dry-run limited to local code. Manually inspect YAML, t
 Fluent/i18n, permissions, files/images, CMS fields, and custom modules. Run database builds on a restorable copy.
 
 If the project uses a frontend bundler, treat the bundler migration as a separate track. Preserve existing behaviour
-unless a frontend migration is explicitly in scope. Validate development and production builds.
+unless a frontend migration is explicitly in scope. Validate development and production builds. For a Webpack theme,
+the confirmed convention is to migrate to Vite with `atwx/silverstripe-vitehelper` as a separate track after the SS6
+backend upgrade, preserving the public design and the Tailwind major version; see
+`references/silverstripe-update-registry.md`.
 
 The upgrade is not complete until Composer, Silverstripe build, tests, static analysis, frontend build, CMS smoke
 tests, multilingual content, assets, consent/tracking, and rollback steps have been checked.

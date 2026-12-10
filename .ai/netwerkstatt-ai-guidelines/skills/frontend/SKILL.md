@@ -14,6 +14,42 @@ Keep Silverstripe templates, theme assets, JavaScript modules, styles, and gener
 build process. Test development/HMR and production builds separately. Preserve existing frontend behaviour during a
 CMS upgrade unless visual or frontend migration work is explicitly in scope.
 
+## Vite setup for SS6 themes (reference: hp-netwerkstatt, hp-sunflowers)
+
+- Backend: `atwx/silverstripe-vitehelper` (`^1.5`+); manifest path in `app/_config/theme.yml`
+  (`Atwx\ViteHelper\Helper\ViteHelper: manifest_path: "/themes/<theme>/dist/.vite/manifest.json"`).
+  Templates use `$ViteClient.RAW`, `$Vite('src/css/app.css')`, `$Vite('src/javascript/index.js')`.
+- `themes/<theme>/dist` must be listed in composer.json `expose`; run `composer vendor-expose` after changes so
+  `public/_resources/themes/<theme>/dist/...` resolves (CI/Deployer do this automatically).
+- General rule: whenever a **new** public asset path is added to composer.json `extra.expose` — e.g. a new built
+  JS/CSS output folder like `dist`, a new `client` folder, or a module asset dir — run `composer vendor-expose`
+  (or any `composer install`/`update`, which triggers it via the vendor-plugin) so the path resolves under
+  `public/_resources/`. The generated `public/_resources` directory is never committed.
+- `vite.config.mjs` in the theme root: `build.outDir: './dist'`, `manifest: true`, inputs for js + css,
+  `server.host: '0.0.0.0'`, `port: 5173`, `strictPort`, HMR via `wss` on `<project>.ddev.site:5173`,
+  `cors.origin` regex allowing `*.ddev.site`, plus a watcher plugin that sends `full-reload` on `.ss` changes
+  (Silverstripe templates are not in the module graph).
+- **DDEV must expose the Vite port**, otherwise `https://<project>.ddev.site:5173` hits the Silverstripe webserver
+  and the browser fails with `text/html` MIME errors, CORS errors and `NS_ERROR_CORRUPTED_CONTENT`:
+  ```yaml
+  # .ddev/config.yaml
+  web_extra_exposed_ports:
+    - name: vite
+      container_port: 5173
+      http_port: 5172
+      https_port: 5173
+  ```
+  then `ddev restart` and restart `yarn dev` in the theme (the restart kills the dev server).
+- Pin yarn: `"packageManager": "yarn@1.22.22"` in the theme package.json + `constraints.yarn: "1.22.22"` in
+  `renovate.json` (keeps Renovate on yarn 1.x in sync with DDEV corepack).
+- Deploy via the central `reusable-silverstripe-vite-deploy.yml` (CI builds the frontend into an artifact,
+  deploy ships it); add `theme_directory: themes/<theme>` and `frontend_artifact_name` to the CI/deploy jobs.
+- **Tailwind 4** is CSS-first: `@import "tailwindcss";` + `@plugin "@tailwindcss/typography";` etc. in
+  `src/css/app.css`, theme tokens in `@theme { --color-…: …; --font-…: …; }`, no `tailwind.config.js`.
+  `.ss` templates are not auto-detected — add `@source "../../templates/**/*.ss";` (and app templates);
+  classes added only at runtime (e.g. via PHP `addHolderClass()`) need `@source inline("{w-full,px-3,sm:w-1/2}")`.
+  Do not use webpack-style `~pkg` CSS imports under Vite — import the package path directly.
+
 ## Accessibility and semantic HTML
 
 Build accessible, semantic HTML with keyboard support, visible focus states, usable form feedback, and sufficient
